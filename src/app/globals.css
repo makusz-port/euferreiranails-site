@@ -2,17 +2,19 @@
 
 @theme {
   --color-ink: #0a0a0b;
-  --color-coal: #121214;
-  --color-seam: #232326;
+  --color-plum: #120a10;
+  --color-coal: #120a10;
+  --color-seam: #2a1e26;
   --color-pink: #ff4d8d;
   --color-pink-deep: #e0336f;
   --color-blush: #ffd3e4;
   --color-chrome: #c9c9d1;
-  --color-fog: #a7a7b0;
-  --color-paper: #f5f1ec;
+  --color-fog: #b3a6ad;
+  --color-paper: #f5f0eb;
+  --color-bone: #f5f0eb;
 
-  --font-display: var(--font-playfair), "Georgia", serif;
-  --font-sans: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -29,7 +31,7 @@ body {
 
 ::selection {
   background: var(--color-pink);
-  color: #fff;
+  color: #0a0a0b;
 }
 
 ::-webkit-scrollbar {
@@ -39,7 +41,7 @@ body {
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2e33;
+  background: #3a2a33;
   border-radius: 8px;
   border: 2px solid var(--color-ink);
 }
@@ -53,7 +55,7 @@ body {
   border-radius: 2px;
 }
 
-/* Chrome / metallic monogram text */
+/* Chrome / metallic monogram text — reserved for the AF monogram */
 .chrome-text {
   background: linear-gradient(
     168deg,
@@ -68,9 +70,53 @@ body {
   color: transparent;
 }
 
-/* Hairline frame used on imagery */
+/* Hairline chrome frame on imagery */
 .frame-chrome {
-  border: 1px solid color-mix(in srgb, var(--color-chrome) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-chrome) 30%, transparent);
+}
+
+/* Offset ghost frame behind editorial imagery */
+.frame-offset {
+  position: relative;
+}
+.frame-offset::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(14px, 14px);
+  border: 1px solid color-mix(in srgb, var(--color-chrome) 22%, transparent);
+  pointer-events: none;
+}
+
+/* Vertical side text */
+.v-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Scroll progress bar */
+.progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(
+    90deg,
+    var(--color-chrome),
+    var(--color-pink) 55%,
+    var(--color-pink)
+  );
+}
+
+/* Slow rotation for the hero sparkle */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 14s linear infinite;
 }
 
 /* Marquee */
@@ -83,7 +129,7 @@ body {
   }
 }
 .marquee-track {
-  animation: marquee-x 30s linear infinite;
+  animation: marquee-x 36s linear infinite;
   will-change: transform;
 }
 .marquee-track:hover {
@@ -94,7 +140,7 @@ body {
 .aura {
   background: radial-gradient(
     closest-side,
-    rgba(255, 77, 141, 0.22),
+    rgba(255, 77, 141, 0.2),
     rgba(255, 77, 141, 0.05) 55%,
     transparent 72%
   );
@@ -104,7 +150,11 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track {
+  .marquee-track,
+  .spin-slow {
     animation: none;
+  }
+  .progress-bar {
+    display: none;
   }
 }

@@ -5,7 +5,7 @@ export default function Marquee() {
   const row = [...marqueeWords, ...marqueeWords];
   return (
     <div
-      className="relative overflow-hidden border-y border-white/8 bg-coal py-4"
+      className="relative overflow-hidden border-y border-seam bg-plum py-5 md:py-6"
       aria-hidden="true"
     >
       <div className="marquee-track flex w-max items-center">
@@ -13,10 +13,16 @@ export default function Marquee() {
           <div key={half} className="flex items-center">
             {row.map((word, i) => (
               <span key={`${half}-${i}`} className="flex items-center">
-                <span className="font-display text-lg italic tracking-wide text-paper/85 sm:text-xl">
-                  {word}
-                </span>
-                <SparkleSmall className="mx-6 h-3 w-3 shrink-0 text-pink" />
+                {i % 2 === 0 ? (
+                  <span className="font-display text-2xl italic leading-none text-paper/90 sm:text-3xl">
+                    {word}
+                  </span>
+                ) : (
+                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-blush/80">
+                    {word}
+                  </span>
+                )}
+                <SparkleSmall className="mx-7 h-3 w-3 shrink-0 text-pink" />
               </span>
             ))}
           </div>
