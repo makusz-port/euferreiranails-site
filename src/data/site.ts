@@ -74,48 +74,45 @@ export interface GalleryImage {
   span: "tall" | "wide" | "square";
 }
 
-const u = (id: string, w = 1200) =>
-  `https://images.unsplash.com/photo-${id}?q=80&w=${w}&auto=format&fit=crop`;
-
 export const heroImage = {
-  src: u("1610992015732-2449b76344bc", 1400),
-  alt: "Mãos com unhas alongadas e esmaltação delicada em tons de rosa",
+  src: "/fotos/hero.jpg",
+  alt: "Alongamento almond com francesinha, flor 3D branca e detalhes dourados — trabalho de Andressa Ferreira",
 };
 
 export const aboutImage = {
-  src: u("1600948836101-f9ffda59d250", 1200),
-  alt: "Ambiente de salão de beleza elegante",
+  src: "/fotos/sobre.jpg",
+  alt: "Francesinha preta com flor 3D branca em unhas alongadas — trabalho de Andressa Ferreira",
 };
 
 export const galleryImages: GalleryImage[] = [
   {
-    src: u("1519014816548-bf5fe059798b"),
-    alt: "Unhas rosé com acabamento brilhante",
+    src: "/fotos/galeria-1.jpg",
+    alt: "Francesinha quadrada com pedrarias e pétalas 3D",
     span: "tall",
   },
   {
-    src: u("1604654894610-df63bc536371"),
-    alt: "Esmaltação vermelha clássica em unhas alongadas",
+    src: "/fotos/galeria-2.jpg",
+    alt: "Almond com francesinha, flor 3D e pontos dourados",
     span: "square",
   },
   {
-    src: u("1607779097040-26e80aa78e66"),
-    alt: "Detalhe de manicure em andamento",
+    src: "/fotos/galeria-3.jpg",
+    alt: "Alongamento quadrado longo com laço de cristal",
     span: "square",
   },
   {
-    src: u("1632345031435-8727f6897d53"),
-    alt: "Close de unhas decoradas em salão",
+    src: "/fotos/galeria-5.jpg",
+    alt: "Arte promocional Eu Ferreira Nails em preto e pink",
     span: "wide",
   },
   {
-    src: u("1457972729786-0411a3b2b626"),
-    alt: "Mãos delicadas com unhas bem cuidadas",
+    src: "/fotos/galeria-4.jpg",
+    alt: "Pedicure com francesinha clássica",
     span: "square",
   },
   {
-    src: u("1522337660859-02fbefca4702"),
-    alt: "Ritual de beleza em salão premium",
+    src: "/fotos/galeria-6.jpg",
+    alt: "Detalhe de nail art floral 3D em francesinha almond",
     span: "tall",
   },
 ];
